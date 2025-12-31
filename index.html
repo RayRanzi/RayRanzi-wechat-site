@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元旦祝福信函</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #0a0e2a;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 173, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(115, 3, 192, 0.1) 0%, transparent 20%);
+        }
+
+        /* 夜晚星空背景 */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* 信封容器 */
+        .envelope-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            transition: transform 1s ease;
+            cursor: pointer;
+        }
+
+        /* 信封样式 */
+        .envelope {
+            width: 420px;
+            height: 350px;
+            position: relative;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            transition: transform 0.5s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #c41e3a;
+            clip-path: polygon(0% 40%, 50% 0%, 100% 40%, 100% 100%, 0% 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            background-color: #a0172d;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            top: 0;
+            z-index: 2;
+        }
+
+        .envelope-detail {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            top: 5%;
+            left: 5%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 火漆印章 */
+        .wax-seal {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #d4af37, #b8860b);
+            border-radius: 50%;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid #f5e6a3;
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .wax-seal:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .wax-seal::before {
+            content: "AR";
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            font-size: 24px;
+            color: #8b0000;
+        }
+
+        .wax-seal::after {
+            content: "";
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 2px solid #8b0000;
+            border-radius: 50%;
+        }
+
+        /* 信纸样式 */
+        .letter {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            background-color: #f9f3e9;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 2px;
+            display: none;
+            overflow: hidden;
+            transition: transform 1s ease, height 1s ease;
+        }
+
+        .letter.visible {
+            display: block;
+            z-index: 100;
+            transform: translate(-50%, -50%) scale(1);
+            animation: unfold 1.5s ease forwards;
+        }
+
+        @keyframes unfold {
+            0% { height: 0; transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { height: 400px; transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter-content::-webkit-scrollbar-track {
+            background: #f1e6d3;
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: #c9b89b;
+            border-radius: 10px;
+        }
+
+        /* 信纸内容样式 */
+        .letter-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #c9b89b;
+            padding-bottom: 15px;
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 30px;
+            color: #8b4513;
+            margin-bottom: 5px;
+        }
+
+        .letter-date {
+            font-style: italic;
+            color: #a0522d;
+            font-size: 14px;
+        }
+
+        .letter-body {
+            line-height: 1.8;
+            font-size: 18px;
+            color: #5c4c3a;
+            text-align: justify;
+            margin-left: 20px;
+        }
+
+        .letter-body p {
+            margin-bottom: 14px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #8b4513;
+            font-weight: bold;
+        }
+
+        .letter-signature::before {
+            content: "";
+            display: inline-block;
+            width: 100px;
+            height: 1px;
+            background-color: #c9b89b;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        /* 元旦祝福语 */
+        .new-year-greeting {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #f8e9a1;
+            text-align: center;
+            opacity: 0;
+            z-index: 200;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            animation: fadeInGreeting 3s;
+        }
+
+        @keyframes fadeInGreeting {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            20%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* 雪花样式 */
+        .snowflakes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 20px;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+            
+            .letter {
+                width: 260px;
+                height: 380px;
+            }
+            
+            .new-year-greeting {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope {
+                width: 240px;
+                height: 170px;
+            }
+            
+            .letter {
+                width: 220px;
+                height: 360px;
+                padding: 20px 15px;
+            }
+            
+            .letter-title {
+                font-size: 28px;
+            }
+            
+            .new-year-greeting {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- 信封 -->
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-detail"></div>
+        </div>
+        <div class="wax-seal" id="waxSeal"></div>
+    </div>
+    
+    <!-- 信纸 -->
+    <div class="letter" id="letter">
+        <div class="letter-content">
+            <div class="letter-header">
+                <h1 class="letter-title">元旦快乐</h1>
+                <p class="letter-date">2026-01-01</p>
+            </div>
+            <div class="letter-body">
+                <p>亲爱的朋友：</p>
+                <p>希望今年一切顺利哦！</p>
+                <p>所想所愿，都能成真！</p>
+                <p>元旦快乐哦🎉🎉🎉</p>
+            </div>
+            <div class="letter-signature">Ran</div>
+        </div>
+    </div>
+    
+    <!-- 元旦祝福语 -->
+    <div class="new-year-greeting" id="greeting">Happy New Year 2026!</div>
+    
+    <!-- 雪花容器 -->
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <!-- 烟花容器 -->
+    <!-- <div class="fireworks-container" id="fireworksContainer"></div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const waxSeal = document.getElementById('waxSeal');
+            const letter = document.getElementById('letter');
+            const greeting = document.getElementById('greeting');
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const starsContainer = document.getElementById('stars');
+            
+            // 创建星空
+            function createStars() {
+                for (let i = 0; i < 150; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    star.style.width = Math.random() * 3 + 'px';
+                    star.style.height = star.style.width;
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.animationDuration = Math.random() * 5 + 3 + 's';
+                    star.style.animationDelay = Math.random() * 5 + 's';
+                    starsContainer.appendChild(star);
+                }
+            }
+            
+            // 创建雪花
+            function createSnowflakes() {
+                // 八边形雪花字符（使用Font Awesome的雪花图标）
+                const snowflakeChars = ['❄', '❅', '❆'];
+                
+                for (let i = 0; i < 50; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.classList.add('snowflake');
+                    snowflake.innerHTML = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                    snowflake.style.left = Math.random() * 100 + '%';
+                    snowflake.style.fontSize = Math.random() * 15 + 15 + 'px';
+                    snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+                    snowflake.style.animationDuration = Math.random() * 10 + 10 + 's';
+                    snowflake.style.animationDelay = Math.random() * 5 + 's';
+                    
+                    snowflakesContainer.appendChild(snowflake);
+                }
+            }
+            
+            // 信纸抽出动画
+            function extractLetter() {
+                // 隐藏信封
+                envelopeContainer.style.transform = 'translate(-50%, -50%) scale(0.5)';
+                envelopeContainer.style.opacity = '0';
+                
+                // 显示信纸
+                setTimeout(() => {
+                    letter.classList.add('visible');
+                    envelopeContainer.style.display = 'none';
+                    
+                    // 开始下雪
+                    createSnowflakes();
+                    
+                    // 延迟后显示祝福语
+                    setTimeout(() => {
+                        greeting.style.display = 'block';
+                        
+                        // 开始放烟花
+                        setTimeout(() => {
+                            launchFireworks();
+                        }, 500);
+                    }, 1500);
+                }, 800);
+            }
+            
+            // 点击火漆印章触发动画
+            waxSeal.addEventListener('click', extractLetter);
+            
+            // 初始化
+            createStars();
+            
+            // 添加提示文本
+            const hint = document.createElement('div');
+            hint.style.position = 'absolute';
+            hint.style.bottom = '20px';
+            hint.style.left = '0';
+            hint.style.width = '100%';
+            hint.style.textAlign = 'center';
+            hint.style.color = 'rgba(255, 255, 255, 0.7)';
+            hint.style.fontSize = '14px';
+            hint.style.zIndex = '10';
+            hint.innerHTML = '点击火漆印章开启信函';
+            document.body.appendChild(hint);
+            
+            // 3秒后淡出提示
+            setTimeout(() => {
+                hint.style.transition = 'opacity 2s';
+                hint.style.opacity = '0';
+                setTimeout(() => {
+                    hint.style.display = 'none';
+                }, 2000);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
